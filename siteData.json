@@ -1134,25 +1134,72 @@
   ],
   "events": [
     {
+      "id": "evt_1794401159952_2uwu",
+      "title": "Paramathma Jyothi Dharma Sandesha  Yatra, Shri Durgadevi Temple, Kozhikode",
+      "titleMl": "പരമാത്മജ്യോതി ധർമ്മ സന്ദേശ യാത്ര, ശ്രീ ദുർഗാദേവി ക്ഷേത്രം കോഴിക്കോട്",
+      "date": "2026-07-14",
+      "year": "2026",
+      "centre": "Light Palace (Kozhikode Main Centre)",
+      "category": "Social Service",
+      "wing": "Religious",
+      "isNavathi": true,
+      "coverImage": "assets/images/light_palace_center.jpg",
+      "photos": [
+        "assets/images/light_palace_center.jpg",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435170/Website%20event%20images/wqjwbuksacwkcsnfixyh.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435172/Website%20event%20images/dovhobku37fv4ho56eux.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435173/Website%20event%20images/rdph5yntxpl3ptakwtm2.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435175/Website%20event%20images/ypvsf3qpbid8dyphblc2.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435176/Website%20event%20images/ast0kikrxuaseuatbvoq.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435177/Website%20event%20images/pujj09zgipslh8eofyxc.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435178/Website%20event%20images/o5rtm4udjajmhvfxdex8.png"
+      ],
+      "videos": [
+        {
+          "title": "Video #1",
+          "url": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p"
+        }
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p",
+      "description": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം, ഗാന്ധി റോഡ്, കോഴിക്കോട് ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം.",
+      "image": "assets/images/light_palace_center.jpg",
+      "additionalImages": [
+        "assets/images/light_palace_center.jpg",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435170/Website%20event%20images/wqjwbuksacwkcsnfixyh.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435172/Website%20event%20images/dovhobku37fv4ho56eux.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435173/Website%20event%20images/rdph5yntxpl3ptakwtm2.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435175/Website%20event%20images/ypvsf3qpbid8dyphblc2.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435176/Website%20event%20images/ast0kikrxuaseuatbvoq.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435177/Website%20event%20images/pujj09zgipslh8eofyxc.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797435178/Website%20event%20images/o5rtm4udjajmhvfxdex8.png"
+      ],
+      "videoUrl": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p",
+      "location": "Light Palace (Kozhikode Main Centre)",
+      "shortDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം,...",
+      "fullDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം, ഗാന്ധി റോഡ്, കോഴിക്കോട് ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം.",
+      "time": "6:00 AM -7:00 AM",
+      "schedule": [],
+      "isFeatured": true,
+      "status": "published",
+      "order": 1,
+      "createdAt": "2026-11-11",
+      "updatedAt": "2026-12-16T15:33:23.201Z",
+      "youtubeVideoId": "15Yu8TqKUQI",
+      "registrationUrl": "",
+      "externalUrl": ""
+    },
+    {
       "id": "evt_1794575589240_dxdg",
       "title": "Paramathma Jyothi Sandesha Yatra, Kunnatheru Shri Mahaganapathi Temple, Balussery",
       "titleMl": "പരമാത്മജ്യോതി ധർമ്മ സന്ദേശ യാത്ര, കുന്നതെരു ശ്രി മഹാഗണപതി ക്ഷേത്രം",
-      "category": "Social Service",
-      "wing": "Religious",
-      "time": "8.:00 AM -8:30 AM",
-      "order": 1,
       "date": "2026-06-25",
       "year": "2026",
       "centre": "സുഖധാമം, ബാലുശ്ശേരി",
-      "location": "സുഖധാമം, ബാലുശ്ശേരി",
+      "category": "Social Service",
+      "wing": "Religious",
       "isNavathi": true,
-      "description": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപതി ക്ഷേത്രം, ബാലുശ്ശേരിയിൽ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം",
-      "shortDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപത...",
-      "fullDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപതി ക്ഷേത്രം, ബാലുശ്ശേരിയിൽ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം",
       "coverImage": "assets/images/light_palace_center.jpg",
-      "image": "assets/images/light_palace_center.jpg",
       "photos": [],
-      "additionalImages": [],
       "videos": [
         {
           "title": "Video #1",
@@ -1160,13 +1207,18 @@
         }
       ],
       "youtubeUrl": "https://youtube.com/shorts/tpb6PWDKqAk?si=47nV-f96riQa3cvd",
+      "description": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപതി ക്ഷേത്രം, ബാലുശ്ശേരിയിൽ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം",
+      "image": "assets/images/light_palace_center.jpg",
+      "additionalImages": [],
       "videoUrl": "https://youtube.com/shorts/tpb6PWDKqAk?si=47nV-f96riQa3cvd",
+      "location": "സുഖധാമം, ബാലുശ്ശേരി",
+      "shortDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപത...",
+      "fullDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപതി ക്ഷേത്രം, ബാലുശ്ശേരിയിൽ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം",
+      "time": "8.:00 AM -8:30 AM",
+      "schedule": [],
       "isFeatured": true,
       "status": "published",
-      "youtubeVideoId": "tpb6PWDKqAk",
-      "registrationUrl": "",
-      "externalUrl": "",
-      "schedule": [],
+      "order": 1,
       "createdAt": "2026-11-13",
       "updatedAt": "2026-11-13T13:13:09.240Z"
     },
@@ -1271,44 +1323,6 @@
       "order": 1,
       "createdAt": "2026-11-13",
       "updatedAt": "2026-11-13T11:52:23.371Z"
-    },
-    {
-      "id": "evt_1794401159952_2uwu",
-      "title": "Paramathma Jyothi Dharma Sandesha  Yatra, Shri Durgadevi Temple, Kozhikode",
-      "titleMl": "പരമാത്മജ്യോതി ധർമ്മ സന്ദേശ യാത്ര, ശ്രീ ദുർഗാദേവി ക്ഷേത്രം കോഴിക്കോട്",
-      "date": "2026-07-14",
-      "year": "2026",
-      "centre": "Light Palace (Kozhikode Main Centre)",
-      "category": "Social Service",
-      "wing": "Religious",
-      "isNavathi": true,
-      "coverImage": "assets/images/light_palace_center.jpg",
-      "photos": [
-        "assets/images/light_palace_center.jpg"
-      ],
-      "videos": [
-        {
-          "title": "Video #1",
-          "url": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p"
-        }
-      ],
-      "youtubeUrl": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p",
-      "description": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം, ഗാന്ധി റോഡ്, കോഴിക്കോട് ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം.",
-      "image": "assets/images/light_palace_center.jpg",
-      "additionalImages": [
-        "assets/images/light_palace_center.jpg"
-      ],
-      "videoUrl": "https://youtube.com/shorts/15Yu8TqKUQI?si=vIp-lvwnWRgftI-p",
-      "location": "Light Palace (Kozhikode Main Centre)",
-      "shortDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം,...",
-      "fullDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” ശ്രീ ദുർഗാദേവി ക്ഷേത്രം, ഗാന്ധി റോഡ്, കോഴിക്കോട് ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം.",
-      "time": "6:00 AM -7:00 AM",
-      "schedule": [],
-      "isFeatured": true,
-      "status": "published",
-      "order": 1,
-      "createdAt": "2026-11-11",
-      "updatedAt": "2026-11-11T16:22:14.184Z"
     },
     {
       "id": "evt_1794404180945_oclv",
