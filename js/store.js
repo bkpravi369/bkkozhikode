@@ -2036,6 +2036,96 @@ class SiteStore {
     return (this.data.events || []).find(e => e.id === id) || null;
   }
 
+  /**
+   * Shared multi-criteria event filtering used by both the public Events page
+   * and the /bk-admin Events management panel (AND logic across all criteria).
+   */
+  filterEvents(events, filters = {}) {
+    let list = Array.isArray(events) ? [...events] : [];
+
+    // Status Filter (optional, e.g. 'draft' or 'published' in admin)
+    if (filters.status && filters.status !== 'all') {
+      const targetStatus = String(filters.status).toLowerCase();
+      list = list.filter(e => {
+        const st = (e.status || 'published').toLowerCase();
+        return (targetStatus === 'drafts' || targetStatus === 'draft')
+          ? st === 'draft'
+          : st === targetStatus;
+      });
+    }
+
+    // Year Filter
+    if (filters.year && filters.year !== 'all') {
+      const targetYear = String(filters.year);
+      list = list.filter(e => {
+        const evYear = String(e.year || (e.date ? e.date.substring(0, 4) : '2026'));
+        return evYear === targetYear;
+      });
+    }
+
+    // Centre / Center Filter
+    if (filters.centre && filters.centre !== 'all') {
+      const targetC = String(filters.centre).toLowerCase();
+      list = list.filter(e => {
+        const c = (e.centre || e.center || e.location || e.venue || '').toLowerCase();
+        return c.length > 0 && (c.includes(targetC) || targetC.includes(c));
+      });
+    }
+
+    // BK Wing Filter
+    if (filters.wing && filters.wing !== 'all') {
+      const targetWing = String(filters.wing).toLowerCase();
+      list = list.filter(e => (e.wing || '').toLowerCase() === targetWing);
+    }
+
+    // Category Filter (supporting Navathi and dynamic categories)
+    if (filters.category && filters.category !== 'all') {
+      const targetCat = String(filters.category).toLowerCase();
+      if (targetCat === 'navathi') {
+        list = list.filter(e => Boolean(e.isNavathi || (e.category || '').toLowerCase() === 'navathi'));
+      } else {
+        list = list.filter(e => (e.category || '').toLowerCase() === targetCat);
+      }
+    }
+
+    // Navathi Tag Filter ('all' | 'navathi' | 'regular')
+    if (filters.navathi && filters.navathi !== 'all') {
+      const targetNavathi = String(filters.navathi).toLowerCase();
+      if (targetNavathi === 'navathi') {
+        list = list.filter(e => Boolean(e.isNavathi || (e.category || '').toLowerCase() === 'navathi'));
+      } else if (targetNavathi === 'regular') {
+        list = list.filter(e => !Boolean(e.isNavathi || (e.category || '').toLowerCase() === 'navathi'));
+      }
+    }
+
+    // Search Keyword Filter (case-insensitive, supports English & Malayalam)
+    const rawSearch = (filters.search || '').trim().toLowerCase();
+    if (rawSearch) {
+      list = list.filter(e => {
+        const title = (e.title || '').toLowerCase();
+        const titleMl = (e.titleMl || '').toLowerCase();
+        const venue = (e.venue || '').toLowerCase();
+        const location = (e.location || '').toLowerCase();
+        const centre = (e.centre || e.center || '').toLowerCase();
+        const desc = (e.description || e.fullDesc || e.shortDesc || '').toLowerCase();
+        const wing = (e.wing || '').toLowerCase();
+        const category = (e.category || '').toLowerCase();
+        return (
+          title.includes(rawSearch) ||
+          titleMl.includes(rawSearch) ||
+          venue.includes(rawSearch) ||
+          location.includes(rawSearch) ||
+          centre.includes(rawSearch) ||
+          desc.includes(rawSearch) ||
+          wing.includes(rawSearch) ||
+          category.includes(rawSearch)
+        );
+      });
+    }
+
+    return list;
+  }
+
   saveEvent(event) {
     if (!this.data.events) {
       this.data.events = [];

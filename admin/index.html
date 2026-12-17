@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=92">
+  <link rel="stylesheet" href="../css/style.css?v=98">
   <link rel="stylesheet" href="../css/hero.css?v=81">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png?v=81">
   <link rel="apple-touch-icon" href="../assets/images/logo-128.png?v=81">
@@ -1093,6 +1093,97 @@
               </form>
             </div>
 
+            <!-- Dedicated Search Bar & Combined Filter Dropdowns (Directly above Events List) -->
+            <div class="events-filter-bar-card admin-events-filter-card" id="adminEventsSearchFilterBar">
+              <!-- 1. Dedicated Search Bar -->
+              <div class="admin-events-search-row">
+                <label for="adminEventsSearchInput" class="filter-field-label" style="margin-bottom:0.35rem;">
+                  <i data-lucide="search" style="width:14px;height:14px;color:var(--sunset-primary);"></i>
+                  <span>Search Events</span>
+                </label>
+                <div class="filter-search-input-wrap">
+                  <i data-lucide="search" class="filter-search-icon"></i>
+                  <input type="text"
+                         id="adminEventsSearchInput"
+                         class="event-search-input admin-event-search-input"
+                         placeholder="Search events by title, venue, center, or description..."
+                         oninput="bkAdmin.onAdminEventFilterChange()"
+                         autocomplete="off">
+                  <button type="button"
+                          class="btn-clear-search"
+                          id="btnClearAdminEventsSearch"
+                          onclick="bkAdmin.clearAdminEventsSearch()"
+                          title="Clear Search"
+                          aria-label="Clear Search"
+                          style="display:none;">✕</button>
+                </div>
+              </div>
+
+              <!-- 2. Combined Filter Dropdowns -->
+              <div class="admin-filter-dropdowns-row">
+                <div class="filter-field-group">
+                  <label for="adminEventsFilterCentre" class="filter-field-label">
+                    <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--sunset-primary);"></i>
+                    <span>Center</span>
+                  </label>
+                  <select id="adminEventsFilterCentre" class="event-filter-select" onchange="bkAdmin.onAdminEventFilterChange()">
+                    <option value="all">All Centers</option>
+                  </select>
+                </div>
+
+                <div class="filter-field-group">
+                  <label for="adminEventsFilterWing" class="filter-field-label">
+                    <i data-lucide="award" style="width:14px;height:14px;color:#d97706;"></i>
+                    <span>Wings</span>
+                  </label>
+                  <select id="adminEventsFilterWing" class="event-filter-select" onchange="bkAdmin.onAdminEventFilterChange()">
+                    <option value="all">All Wings</option>
+                  </select>
+                </div>
+
+                <div class="filter-field-group">
+                  <label for="adminEventsFilterCategory" class="filter-field-label">
+                    <i data-lucide="tag" style="width:14px;height:14px;color:var(--sunset-primary);"></i>
+                    <span>Category</span>
+                  </label>
+                  <select id="adminEventsFilterCategory" class="event-filter-select" onchange="bkAdmin.onAdminEventFilterChange()">
+                    <option value="all">All Categories</option>
+                  </select>
+                </div>
+
+                <div class="filter-field-group">
+                  <label for="adminEventsFilterYear" class="filter-field-label">
+                    <i data-lucide="calendar" style="width:14px;height:14px;color:var(--sunset-primary);"></i>
+                    <span>Year</span>
+                  </label>
+                  <select id="adminEventsFilterYear" class="event-filter-select" onchange="bkAdmin.onAdminEventFilterChange()">
+                    <option value="all">All Years</option>
+                  </select>
+                </div>
+
+                <div class="filter-field-group">
+                  <label for="adminEventsFilterNavathi" class="filter-field-label">
+                    <i data-lucide="sparkles" style="width:14px;height:14px;color:#d97706;"></i>
+                    <span>Navathi Tag</span>
+                  </label>
+                  <select id="adminEventsFilterNavathi" class="event-filter-select" onchange="bkAdmin.onAdminEventFilterChange()">
+                    <option value="all">All (Navathi &amp; Regular)</option>
+                    <option value="navathi">✨ Navathi Only</option>
+                    <option value="regular">Regular Events</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. Status Count Badge & Reset All -->
+              <div class="admin-events-results-meta-bar" id="adminEventsResultsMetaBar">
+                <span id="adminEventsResultsCount" class="admin-results-count-badge">Showing 0 of 0 events</span>
+                <button type="button" id="btnResetAdminEventsFilter" class="btn-admin-reset-filters" onclick="bkAdmin.resetAdminEventFilters()">
+                  <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+                  <span>Reset All</span>
+                </button>
+              </div>
+            </div>
+
             <!-- Admin Events List / Grid -->
             <div id="adminEventsCardsContainer">
               <!-- Injected by js/admin.js -->
@@ -1650,8 +1741,8 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="../js/security.js?v=97"></script>
-  <script src="../js/store.js?v=97"></script>
-  <script src="../js/admin.js?v=97"></script>
+  <script src="../js/store.js?v=98"></script>
+  <script src="../js/admin.js?v=98"></script>
 
   <script>
     // Minimal app toast helper for admin

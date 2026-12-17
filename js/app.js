@@ -1545,47 +1545,8 @@ class AppController {
 
     let events = window.bkStore.getEvents('all'); // published
 
-    // Year Filter
-    if (this.eventsFilter.year && this.eventsFilter.year !== 'all') {
-      events = events.filter(e => (e.year || (e.date ? e.date.substring(0, 4) : '2026')) === this.eventsFilter.year);
-    }
-
-    // Centre Filter
-    if (this.eventsFilter.centre && this.eventsFilter.centre !== 'all') {
-      const targetC = this.eventsFilter.centre.toLowerCase();
-      events = events.filter(e => {
-        const c = (e.centre || e.location || '').toLowerCase();
-        return c.includes(targetC) || targetC.includes(c);
-      });
-    }
-
-    // BK Wing Filter
-    if (this.eventsFilter.wing && this.eventsFilter.wing !== 'all') {
-      const targetWing = this.eventsFilter.wing.toLowerCase();
-      events = events.filter(e => (e.wing || '').toLowerCase() === targetWing);
-    }
-
-    // Category Filter (supporting Navathi and dynamic categories)
-    if (this.eventsFilter.category && this.eventsFilter.category !== 'all') {
-      const targetCat = this.eventsFilter.category.toLowerCase();
-      if (targetCat === 'navathi') {
-        events = events.filter(e => Boolean(e.isNavathi || (e.category || '').toLowerCase() === 'navathi'));
-      } else {
-        events = events.filter(e => (e.category || '').toLowerCase() === targetCat);
-      }
-    }
-
-    // Search Keyword Filter
-    if (this.eventsFilter.search) {
-      const q = this.eventsFilter.search;
-      events = events.filter(e => {
-        const title = (e.title || '').toLowerCase();
-        const titleMl = (e.titleMl || '').toLowerCase();
-        const desc = (e.description || e.fullDesc || e.shortDesc || '').toLowerCase();
-        const centre = (e.centre || '').toLowerCase();
-        const wing = (e.wing || '').toLowerCase();
-        return title.includes(q) || titleMl.includes(q) || desc.includes(q) || centre.includes(q) || wing.includes(q);
-      });
+    if (typeof window.bkStore.filterEvents === 'function') {
+      events = window.bkStore.filterEvents(events, this.eventsFilter);
     }
 
     // Sort: newly created/updated events first (by updatedAt/createdAt or ID timestamp), then featured, then date

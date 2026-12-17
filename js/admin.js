@@ -36,6 +36,15 @@ class AdminController {
   constructor() {
     this.currentPane = 'dashboard';
     this.uploadedImageData = null;
+    this.currentEventFilter = 'all';
+    this.adminEventFilters = {
+      search: '',
+      centre: 'all',
+      wing: 'all',
+      category: 'all',
+      year: 'all',
+      navathi: 'all'
+    };
 
     // Bindings
     this.init = this.init.bind(this);
@@ -1080,30 +1089,260 @@ class AdminController {
   // =========================================================================
 
   filterAdminEvents(category, btn) {
-    this.currentEventFilter = category;
+    this.currentEventFilter = category || 'all';
+    if (!this.adminEventFilters) {
+      this.adminEventFilters = { search: '', centre: 'all', wing: 'all', category: 'all', year: 'all', navathi: 'all' };
+    }
+
+    if (this.currentEventFilter === 'all') {
+      this.adminEventFilters.category = 'all';
+      this.adminEventFilters.navathi = 'all';
+    } else if (this.currentEventFilter === 'navathi') {
+      this.adminEventFilters.navathi = 'navathi';
+      this.adminEventFilters.category = 'all';
+    } else if (this.currentEventFilter !== 'drafts') {
+      this.adminEventFilters.category = this.currentEventFilter;
+    }
+
     document.querySelectorAll('.admin-ev-filter-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-cat') === category);
+      b.classList.toggle('active', b.getAttribute('data-cat') === this.currentEventFilter);
     });
-    this.renderAdminEvents(category);
+    this.renderAdminEvents(this.currentEventFilter);
+  }
+
+  onAdminEventFilterChange() {
+    if (!this.adminEventFilters) {
+      this.adminEventFilters = { search: '', centre: 'all', wing: 'all', category: 'all', year: 'all', navathi: 'all' };
+    }
+
+    const searchInput = document.getElementById('adminEventsSearchInput');
+    const clearBtn = document.getElementById('btnClearAdminEventsSearch');
+    const centreSelect = document.getElementById('adminEventsFilterCentre');
+    const wingSelect = document.getElementById('adminEventsFilterWing');
+    const catSelect = document.getElementById('adminEventsFilterCategory');
+    const yearSelect = document.getElementById('adminEventsFilterYear');
+    const navathiSelect = document.getElementById('adminEventsFilterNavathi');
+
+    if (searchInput) {
+      this.adminEventFilters.search = searchInput.value || '';
+      if (clearBtn) {
+        clearBtn.style.display = this.adminEventFilters.search.trim() ? 'inline-flex' : 'none';
+      }
+    }
+    if (centreSelect) this.adminEventFilters.centre = centreSelect.value || 'all';
+    if (wingSelect) this.adminEventFilters.wing = wingSelect.value || 'all';
+    if (catSelect) this.adminEventFilters.category = catSelect.value || 'all';
+    if (yearSelect) this.adminEventFilters.year = yearSelect.value || 'all';
+    if (navathiSelect) this.adminEventFilters.navathi = navathiSelect.value || 'all';
+
+    // Sync top pill highlight with dropdowns unless Drafts pill is active
+    if (this.currentEventFilter !== 'drafts') {
+      if (this.adminEventFilters.category !== 'all') {
+        this.currentEventFilter = this.adminEventFilters.category;
+      } else if (this.adminEventFilters.navathi === 'navathi') {
+        this.currentEventFilter = 'navathi';
+      } else {
+        this.currentEventFilter = 'all';
+      }
+      document.querySelectorAll('.admin-ev-filter-btn').forEach(b => {
+        b.classList.toggle('active', (b.getAttribute('data-cat') || '').toLowerCase() === (this.currentEventFilter || 'all').toLowerCase());
+      });
+    }
+
+    this.applyAdminEventsFilterAndRender();
+  }
+
+  clearAdminEventsSearch() {
+    const searchInput = document.getElementById('adminEventsSearchInput');
+    const clearBtn = document.getElementById('btnClearAdminEventsSearch');
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    if (clearBtn) clearBtn.style.display = 'none';
+    if (!this.adminEventFilters) {
+      this.adminEventFilters = { search: '', centre: 'all', wing: 'all', category: 'all', year: 'all', navathi: 'all' };
+    }
+    this.adminEventFilters.search = '';
+    this.applyAdminEventsFilterAndRender();
+  }
+
+  resetAdminEventFilters(shouldRender = true) {
+    this.currentEventFilter = 'all';
+    this.adminEventFilters = {
+      search: '',
+      centre: 'all',
+      wing: 'all',
+      category: 'all',
+      year: 'all',
+      navathi: 'all'
+    };
+
+    const searchInput = document.getElementById('adminEventsSearchInput');
+    const clearBtn = document.getElementById('btnClearAdminEventsSearch');
+    const centreSelect = document.getElementById('adminEventsFilterCentre');
+    const wingSelect = document.getElementById('adminEventsFilterWing');
+    const catSelect = document.getElementById('adminEventsFilterCategory');
+    const yearSelect = document.getElementById('adminEventsFilterYear');
+    const navathiSelect = document.getElementById('adminEventsFilterNavathi');
+
+    if (searchInput) searchInput.value = '';
+    if (clearBtn) clearBtn.style.display = 'none';
+    if (centreSelect) centreSelect.value = 'all';
+    if (wingSelect) wingSelect.value = 'all';
+    if (catSelect) catSelect.value = 'all';
+    if (yearSelect) yearSelect.value = 'all';
+    if (navathiSelect) navathiSelect.value = 'all';
+
+    if (shouldRender) {
+      this.renderAdminEvents('all');
+    }
+  }
+
+  populateAdminEventFilterDropdowns(allEvents = []) {
+    if (!this.adminEventFilters) {
+      this.adminEventFilters = { search: '', centre: 'all', wing: 'all', category: 'all', year: 'all', navathi: 'all' };
+    }
+
+    const escAttr = (val) => String(val)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // 1. Center Dropdown (merged from Centers list + existing event centres/venues)
+    const centreSelect = document.getElementById('adminEventsFilterCentre');
+    if (centreSelect) {
+      const centers = window.bkStore && typeof window.bkStore.getCenters === 'function'
+        ? window.bkStore.getCenters(true)
+        : [];
+      const centreMap = new Map();
+      centers.forEach(c => {
+        const name = (c && c.name ? String(c.name) : '').trim();
+        if (name && !centreMap.has(name.toLowerCase())) {
+          centreMap.set(name.toLowerCase(), name);
+        }
+      });
+      allEvents.forEach(e => {
+        const name = String(e.centre || e.center || e.location || e.venue || '').trim();
+        if (name && !centreMap.has(name.toLowerCase())) {
+          centreMap.set(name.toLowerCase(), name);
+        }
+      });
+      const centreNames = Array.from(centreMap.values()).sort((a, b) => a.localeCompare(b));
+      const currCentre = (this.adminEventFilters.centre || 'all').toLowerCase();
+      centreSelect.innerHTML = `<option value="all">All Centers</option>` +
+        centreNames.map(c => `<option value="${escAttr(c)}" ${c.toLowerCase() === currCentre ? 'selected' : ''}>${escAttr(c)}</option>`).join('');
+    }
+
+    // 2. Wing Dropdown (all BK Wings + any extra wings on events)
+    const wingSelect = document.getElementById('adminEventsFilterWing');
+    if (wingSelect) {
+      const storeWings = window.bkStore && typeof window.bkStore.getWings === 'function'
+        ? window.bkStore.getWings()
+        : [];
+      const wingMap = new Map();
+      storeWings.forEach(w => {
+        const name = String(w || '').trim();
+        if (name && !wingMap.has(name.toLowerCase())) {
+          wingMap.set(name.toLowerCase(), name);
+        }
+      });
+      allEvents.forEach(e => {
+        const name = String(e.wing || '').trim();
+        if (name && !wingMap.has(name.toLowerCase())) {
+          wingMap.set(name.toLowerCase(), name);
+        }
+      });
+      const wingNames = Array.from(wingMap.values());
+      const currWing = (this.adminEventFilters.wing || 'all').toLowerCase();
+      wingSelect.innerHTML = `<option value="all">All Wings (എല്ലാ വിഭാഗങ്ങളും)</option>` +
+        wingNames.map(w => `<option value="${escAttr(w)}" ${w.toLowerCase() === currWing ? 'selected' : ''}>${escAttr(w)} Wing</option>`).join('');
+    }
+
+    // 3. Category Dropdown (dynamic categories + any extra categories on events)
+    const catSelect = document.getElementById('adminEventsFilterCategory');
+    if (catSelect) {
+      const storeCats = window.bkStore && typeof window.bkStore.getCategories === 'function'
+        ? window.bkStore.getCategories()
+        : ['Festivals', 'Youth Program', 'Social Service', 'Celebrations'];
+      const catMap = new Map();
+      storeCats.forEach(c => {
+        const name = String(c || '').trim();
+        if (name && name.toLowerCase() !== 'navathi' && !catMap.has(name.toLowerCase())) {
+          catMap.set(name.toLowerCase(), name);
+        }
+      });
+      allEvents.forEach(e => {
+        const name = String(e.category || '').trim();
+        if (name && name.toLowerCase() !== 'navathi' && !catMap.has(name.toLowerCase())) {
+          catMap.set(name.toLowerCase(), name);
+        }
+      });
+      const catNames = Array.from(catMap.values());
+      const currCat = (this.adminEventFilters.category || 'all').toLowerCase();
+      catSelect.innerHTML = `<option value="all">All Categories</option>` +
+        catNames.map(c => `<option value="${escAttr(c)}" ${c.toLowerCase() === currCat ? 'selected' : ''}>${escAttr(c)}</option>`).join('');
+    }
+
+    // 4. Year Dropdown (mirrored from public Events page)
+    const yearSelect = document.getElementById('adminEventsFilterYear');
+    if (yearSelect) {
+      const years = Array.from(new Set(
+        allEvents.map(e => String(e.year || (e.date ? e.date.substring(0, 4) : '2026'))).filter(Boolean)
+      )).sort().reverse();
+      const currYear = String(this.adminEventFilters.year || 'all');
+      yearSelect.innerHTML = `<option value="all">All Years</option>` +
+        years.map(y => `<option value="${escAttr(y)}" ${y === currYear ? 'selected' : ''}>${escAttr(y)}</option>`).join('');
+    }
+
+    // 5. Navathi Tag Dropdown
+    const navathiSelect = document.getElementById('adminEventsFilterNavathi');
+    if (navathiSelect) {
+      navathiSelect.value = this.adminEventFilters.navathi || 'all';
+    }
+
+    // 6. Search Input & Clear Button sync (without disturbing active typing focus)
+    const searchInput = document.getElementById('adminEventsSearchInput');
+    const clearBtn = document.getElementById('btnClearAdminEventsSearch');
+    if (searchInput && document.activeElement !== searchInput) {
+      searchInput.value = this.adminEventFilters.search || '';
+    }
+    if (clearBtn) {
+      clearBtn.style.display = (this.adminEventFilters.search || '').trim() ? 'inline-flex' : 'none';
+    }
   }
 
   renderAdminEvents(filterCat = this.currentEventFilter || 'all') {
+    this.currentEventFilter = filterCat || 'all';
     this.renderAdminCategories();
     this.renderAdminFilterBar();
+    const allEvents = window.bkStore.getEvents('all', true); // include drafts
+    this.populateAdminEventFilterDropdowns(allEvents);
+    this.applyAdminEventsFilterAndRender(allEvents);
+  }
+
+  applyAdminEventsFilterAndRender(preloadedEvents = null) {
     const container = document.getElementById('adminEventsCardsContainer');
+    const countEl = document.getElementById('adminEventsResultsCount');
+    const resetBtn = document.getElementById('btnResetAdminEventsFilter');
     if (!container) return;
 
-    let events = window.bkStore.getEvents('all', true); // include drafts
-
-    if (filterCat !== 'all') {
-      if (filterCat === 'drafts') {
-        events = events.filter(e => e.status === 'draft');
-      } else if (filterCat === 'navathi') {
-        events = events.filter(e => Boolean(e.isNavathi));
-      } else {
-        events = events.filter(e => (e.category || '').toLowerCase() === filterCat.toLowerCase());
-      }
+    if (!this.adminEventFilters) {
+      this.adminEventFilters = { search: '', centre: 'all', wing: 'all', category: 'all', year: 'all', navathi: 'all' };
     }
+
+    const allEvents = Array.isArray(preloadedEvents) ? preloadedEvents : window.bkStore.getEvents('all', true);
+    const totalCount = allEvents.length;
+
+    const combinedFilters = {
+      ...this.adminEventFilters,
+      status: this.currentEventFilter === 'drafts' ? 'draft' : 'all'
+    };
+
+    let events = typeof window.bkStore.filterEvents === 'function'
+      ? window.bkStore.filterEvents(allEvents, combinedFilters)
+      : [...allEvents];
 
     // Ensure Admin card list always sorts by recency (newest/updated first)
     events.sort((a, b) => {
@@ -1122,13 +1361,38 @@ class AdminController {
       return dateB.localeCompare(dateA);
     });
 
+    const hasActiveFilters =
+      Boolean((this.adminEventFilters.search || '').trim()) ||
+      this.adminEventFilters.centre !== 'all' ||
+      this.adminEventFilters.wing !== 'all' ||
+      this.adminEventFilters.category !== 'all' ||
+      this.adminEventFilters.year !== 'all' ||
+      this.adminEventFilters.navathi !== 'all' ||
+      this.currentEventFilter === 'drafts';
+
+    if (countEl) {
+      countEl.textContent = `Showing ${events.length} of ${totalCount} ${totalCount === 1 ? 'event' : 'events'}`;
+    }
+    if (resetBtn) {
+      resetBtn.classList.toggle('has-active-filters', hasActiveFilters);
+    }
+
     container.innerHTML = '';
 
     if (events.length === 0) {
       container.innerHTML = `
-        <div style="text-align:center;padding:3rem;background:#fff;border-radius:var(--radius-md);border:1px dashed #ccc;color:var(--text-muted);">
-          <i data-lucide="calendar" style="width:36px;height:36px;margin-bottom:0.5rem;color:var(--sunset-primary);"></i>
-          <p style="margin:0;font-size:0.95rem;">No events found in this category.</p>
+        <div style="text-align:center;padding:3rem 1.5rem;background:#fff;border-radius:var(--radius-md);border:1px dashed #d1d5db;color:var(--text-muted);">
+          <i data-lucide="calendar-x" style="width:38px;height:38px;margin-bottom:0.65rem;color:var(--sunset-primary);"></i>
+          <h4 style="margin:0 0 0.35rem 0;color:var(--text-dark);font-size:1.05rem;">No matching events found</h4>
+          <p style="margin:0 0 1rem 0;font-size:0.88rem;color:#6b7280;">
+            ${totalCount === 0 ? 'No events have been added yet. Click "+ Add New Event" to create one.' : 'Try adjusting your search keywords or filter dropdowns.'}
+          </p>
+          ${hasActiveFilters ? `
+            <button type="button" class="btn-admin-reset-filters has-active-filters" onclick="bkAdmin.resetAdminEventFilters()">
+              <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+              <span>Reset All</span>
+            </button>
+          ` : ''}
         </div>
       `;
       if (window.lucide) window.lucide.createIcons();
@@ -1263,6 +1527,10 @@ class AdminController {
     window.bkStore.deleteCategory(cat);
     await window.bkStore.persistToServer();
 
+    if (this.adminEventFilters && (this.adminEventFilters.category || '').toLowerCase() === cat.trim().toLowerCase()) {
+      this.adminEventFilters.category = 'all';
+    }
+    this.currentEventFilter = 'all';
     this.renderAdminCategories();
     this.renderAdminFilterBar();
     this.populateEventCategoriesDropdown();
@@ -1743,7 +2011,7 @@ class AdminController {
       await window.bkStore.persistToServer();
 
       // 3. Reset filter to 'all' so new event is always visible immediately
-      this.currentEventFilter = 'all';
+      this.resetAdminEventFilters(false);
 
       // 4. Immediately close form and refresh view
       this.hideAddEventForm();
