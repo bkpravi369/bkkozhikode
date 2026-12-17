@@ -17,7 +17,7 @@
   <!-- Premium Typography System (Outfit, Playfair Display, Plus Jakarta Sans, Anek Malayalam, Noto Sans Malayalam, Manjari, Gayathri) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -29,7 +29,7 @@
   <!-- Preload Hero Poster for Instant High-Res Visual Paint -->
   <link rel="preload" as="image" href="assets/video/rajyoga-poster.jpg">
 
-  <link rel="stylesheet" href="css/style.css?v=98">
+  <link rel="stylesheet" href="css/style.css?v=99">
   <link rel="stylesheet" href="css/hero.css?v=85">
   <link rel="stylesheet" href="css/course.css?v=85">
   <link rel="stylesheet" href="css/connect-god.css?v=85">
@@ -283,7 +283,6 @@
       <section class="section-padding home-events-preview-section" id="homeEventsSection" style="background:linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(217,119,6,0.04) 100%);padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.06);">
         <div class="container">
           <div class="section-header">
-            <span class="section-kicker">Upcoming Spiritual Gatherings • പരിപാടികൾ</span>
             <h2>Events & Gatherings</h2>
             <div class="section-title-ml">ആത്മീയ സംഗമങ്ങളും ഉത്സവങ്ങളും</div>
             <div class="divider-sun"></div>
@@ -292,8 +291,8 @@
             </p>
           </div>
 
-          <!-- 3 Latest / Featured Events Grid -->
-          <div class="events-cards-grid" id="homeEventsGridContainer">
+          <!-- Balanced 3-Column Events Grid (3 or 6 cards) -->
+          <div class="events-cards-grid home-events-grid-3col" id="homeEventsGridContainer">
             <!-- Injected dynamically by js/app.js -->
           </div>
 
@@ -321,7 +320,7 @@
 
           <!-- 4-Channel Dynamic Grid -->
           <div class="channel-hub-grid" id="homeChannelsGridContainer">
-            <!-- Dynamically populated from /api/media-hub -->
+            <!-- Dynamically populated live from /api/media-hub (YouTube RSS) -->
           </div>
         </div>
       </section>
@@ -2114,11 +2113,11 @@
   <script src="js/store.js?v=98"></script>
   <script src="js/auth.js?v=81"></script>
   <script src="js/course.js?v=81"></script>
-  <script src="js/connect-god.js?v=81"></script>
+  <script src="js/connect-god.js?v=99"></script>
   <script src="js/murli.js?v=81"></script>
   <script src="js/jewels-data.js?v=90"></script>
   <script src="js/adi-ratna.js?v=90"></script>
-  <script src="js/app.js?v=98"></script>
+  <script src="js/app.js?v=99"></script>
 
   <script>
     // Initialize Lucide Icons on load

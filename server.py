@@ -497,27 +497,117 @@ class BKRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(response_data, ensure_ascii=False).encode('utf-8'))
             return
 
-        # API: Media Hub Proxy (Dynamic 4-channel feeds)
+        # API: Media Hub (Live YouTube RSS Feeds for all 4 Official Channels, 1-hour cache)
         if clean_path.startswith('/api/media-hub'):
+            import xml.etree.ElementTree as ET
             parsed_url = urllib.parse.urlparse(self.path)
-            query_str = parsed_url.query
-            remote_url = f"https://connect-god-app.vercel.app/api/media-hub?{query_str}" if query_str else "https://connect-god-app.vercel.app/api/media-hub"
-            try:
-                req = urllib.request.Request(
-                    remote_url,
-                    headers={'User-Agent': 'Mozilla/5.0 (BK-Kozhikode-Website)'}
-                )
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    resp_bytes = resp.read()
-                    self.send_response(200)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.send_header('Access-Control-Allow-Origin', '*')
-                    self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
-                    self.end_headers()
-                    self.wfile.write(resp_bytes)
-                    return
-            except Exception:
-                pass
+            params = urllib.parse.parse_qs(parsed_url.query)
+            force_refresh = params.get('refresh', ['0'])[0] == '1'
+
+            now_ts = time.time()
+            if (not force_refresh) and youtube_cache.get('data') and (now_ts - youtube_cache.get('timestamp', 0) < 3600):
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.send_header('Cache-Control', 'public, max-age=300')
+                self.end_headers()
+                self.wfile.write(json.dumps(youtube_cache['data'], ensure_ascii=False).encode('utf-8'))
+                return
+
+            rss_channels = [
+                {"key": "liveVideo", "channelId": "UCTrf0g3Dpi5lW-jddmPlOpA", "name": "BK S Calicut Live", "badge": "LIVE CLASS", "badgeColor": "#dc2626", "category": "live", "excludeShorts": False, "preferPodcast": False},
+                {"key": "podcastVideo", "channelId": "UC98sbhynzcgLlx9x-SYi6zg", "name": "Supreme Light Creations", "badge": "PODCAST", "badgeColor": "#d97706", "category": "podcast", "excludeShorts": True, "preferPodcast": True},
+                {"key": "sheebaVideo", "channelId": "UCtj3aB4eYUzi2GssD-g9aBA", "name": "BK Sheeba", "badge": "CLASSES", "badgeColor": "#c13584", "category": "sheeba", "excludeShorts": True, "preferPodcast": False},
+                {"key": "sheejaVideo", "channelId": "UCvQFuOM38iAZD7ltMujOq-g", "name": "BK Sheeja", "badge": "MEDITATION", "badgeColor": "#7c3aed", "category": "sheeja", "excludeShorts": True, "preferPodcast": False},
+            ]
+
+            ns = {
+                'atom': 'http://www.w3.org/2005/Atom',
+                'yt': 'http://www.youtube.com/xml/schemas/2015',
+                'media': 'http://search.yahoo.com/mrss/'
+            }
+
+            payload = {
+                "success": True,
+                "source": "youtube-rss",
+                "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "channels": []
+            }
+            fetched_count = 0
+
+            for ch in rss_channels:
+                video_obj = None
+                try:
+                    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={ch['channelId']}"
+                    req = urllib.request.Request(rss_url, headers={'User-Agent': 'Mozilla/5.0 (BK-Kozhikode-Website)'})
+                    with urllib.request.urlopen(req, timeout=8) as resp:
+                        xml_data = resp.read()
+                    root = ET.fromstring(xml_data)
+                    entries = []
+                    for entry in root.findall('atom:entry', ns):
+                        vid_el = entry.find('yt:videoId', ns)
+                        if vid_el is None or not vid_el.text:
+                            continue
+                        vid = vid_el.text.strip()
+                        title_el = entry.find('atom:title', ns)
+                        pub_el = entry.find('atom:published', ns)
+                        link_el = entry.find('atom:link', ns)
+                        desc_el = entry.find('media:group/media:description', ns)
+                        title = (title_el.text or '').strip() if title_el is not None else ch['name']
+                        pub = (pub_el.text or '').strip() if pub_el is not None else ''
+                        link = link_el.attrib.get('href', f"https://www.youtube.com/watch?v={vid}") if link_el is not None else f"https://www.youtube.com/watch?v={vid}"
+                        desc = (desc_el.text or '').strip() if desc_el is not None else ''
+                        entries.append({
+                            "id": vid,
+                            "videoId": vid,
+                            "title": title,
+                            "channelName": ch['name'],
+                            "channelId": ch['channelId'],
+                            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                            "url": f"https://www.youtube.com/watch?v={vid}",
+                            "link": link,
+                            "publishedAt": pub,
+                            "badge": ch['badge'],
+                            "badgeColor": ch['badgeColor'],
+                            "category": ch['category'],
+                            "description": desc
+                        })
+
+                    if entries:
+                        candidates = entries
+                        if ch['excludeShorts']:
+                            non_shorts = [e for e in entries if '/shorts/' not in (e.get('link') or '') and '#short' not in f"{e['title']} {e['description']}".lower()]
+                            if non_shorts:
+                                candidates = non_shorts
+                        if ch['preferPodcast']:
+                            pod = next((e for e in candidates if any(k in f"{e['title']} {e['description']}".lower() for k in ['podcast', 'പോഡ്കാസ്റ്റ്', 'daily murli'])), None)
+                            video_obj = pod or candidates[0]
+                        else:
+                            video_obj = candidates[0]
+                except Exception:
+                    video_obj = None
+
+                payload[ch['key']] = video_obj
+                if video_obj:
+                    fetched_count += 1
+                    payload['channels'].append(video_obj)
+
+            if fetched_count > 0:
+                youtube_cache['timestamp'] = now_ts
+                youtube_cache['data'] = payload
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.send_header('Cache-Control', 'public, max-age=300')
+                self.end_headers()
+                self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))
+                return
+
+            self.send_response(502)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({"success": False, "error": "YouTube RSS unavailable"}).encode('utf-8'))
+            return
 
         # API: Admin Verify Session
         if clean_path.startswith('/api/admin/verify'):

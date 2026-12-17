@@ -360,25 +360,64 @@
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 4. 4-Column Channel Hub Grid
+  // 4. 4-Column Channel Hub Grid (Live YouTube RSS with 1-Hour Cache)
   // ──────────────────────────────────────────────────────────────────────────
+  const MEDIA_HUB_CACHE_KEY = 'bk_media_hub_rss_cache_v1';
+  const MEDIA_HUB_CACHE_TTL_MS = 3600 * 1000; // 1 hour
   let channelHubDataCache = null;
+
+  function escapeChannelHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function readLocalMediaHubCache() {
+    try {
+      const raw = localStorage.getItem(MEDIA_HUB_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.timestamp && parsed.data && (Date.now() - parsed.timestamp < MEDIA_HUB_CACHE_TTL_MS)) {
+        return parsed.data;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function writeLocalMediaHubCache(data) {
+    try {
+      localStorage.setItem(MEDIA_HUB_CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(),
+        data
+      }));
+    } catch (_) {}
+  }
 
   async function fetchLiveMediaHubData() {
     if (channelHubDataCache) return channelHubDataCache;
+    const cached = readLocalMediaHubCache();
+    if (cached) {
+      channelHubDataCache = cached;
+      return cached;
+    }
+
     const endpoints = [
       '/api/media-hub',
       'https://connect-god-app.vercel.app/api/media-hub'
     ];
     for (const ep of endpoints) {
       try {
-        const res = await fetch(ep, {
-          headers: { 'Cache-Control': 'no-cache' }
-        });
+        const res = await fetch(ep);
         if (res.ok) {
+          const contentType = res.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) continue;
           const json = await res.json();
-          if (json && json.success) {
+          if (json && json.success && (json.liveVideo || json.podcastVideo || json.sheebaVideo || json.sheejaVideo)) {
             channelHubDataCache = json;
+            writeLocalMediaHubCache(json);
             return json;
           }
         }
@@ -391,10 +430,12 @@
     const channelsContainer = document.getElementById('homeChannelsGridContainer') || document.getElementById('socialChannelsGridContainer');
     if (!channelsContainer) return;
 
-    // 1. Base channel definitions with reliable defaults
+    // 1. Base channel metadata (no stale hardcoded October video IDs)
     const channels = [
       {
         id: 'bks-calicut',
+        dataKey: 'liveVideo',
+        channelId: 'UCTrf0g3Dpi5lW-jddmPlOpA',
         name: 'BK S Calicut Live',
         nameMl: 'ബികെഎസ് കോഴിക്കോട് ലൈവ്',
         badge: 'LIVE CLASS',
@@ -403,13 +444,15 @@
         youtubeUrl: 'https://youtube.com/@bkscalicut9425',
         instagramUrl: 'https://instagram.com/bkscalicut',
         facebookUrl: 'https://facebook.com/bkscalicut',
-        thumbnail: 'https://i.ytimg.com/vi/CBZDqt2d-eE/hqdefault.jpg',
+        thumbnail: 'assets/images/channel-logos/bks_calicut_logo.jpg',
         logo: 'assets/images/channel-logos/bks_calicut_logo.jpg',
-        featuredVideoId: 'CBZDqt2d-eE',
-        featuredVideoTitle: 'Live Daily Murli Class & Meditation'
+        featuredVideoId: '',
+        featuredVideoTitle: 'Loading latest broadcast...'
       },
       {
         id: 'supreme-light',
+        dataKey: 'podcastVideo',
+        channelId: 'UC98sbhynzcgLlx9x-SYi6zg',
         name: 'Supreme Light Creations',
         nameMl: 'സുപ്രീം ലൈറ്റ് ക്രിയേഷൻസ്',
         badge: 'PODCAST',
@@ -418,13 +461,15 @@
         youtubeUrl: 'https://youtube.com/@supremelightcreations',
         instagramUrl: 'https://instagram.com/supremelightcreations',
         facebookUrl: 'https://facebook.com/supremelightcreations',
-        thumbnail: 'https://i.ytimg.com/vi/g7iSs6nLa0M/hqdefault.jpg',
+        thumbnail: 'assets/images/channel-logos/Supremelight_creation_logo_new.png',
         logo: 'assets/images/channel-logos/Supremelight_creation_logo_new.png',
-        featuredVideoId: 'g7iSs6nLa0M',
-        featuredVideoTitle: 'Daily Murli Malayalam Podcast - Supreme Light'
+        featuredVideoId: '',
+        featuredVideoTitle: 'Loading latest podcast...'
       },
       {
         id: 'bk-sheeba',
+        dataKey: 'sheebaVideo',
+        channelId: 'UCtj3aB4eYUzi2GssD-g9aBA',
         name: 'BK Sheeba',
         nameMl: 'ബികെ ഷീബ',
         badge: 'CLASSES',
@@ -433,13 +478,15 @@
         youtubeUrl: 'https://youtube.com/@BKSheeba',
         instagramUrl: 'https://instagram.com/bksheeba',
         facebookUrl: 'https://facebook.com/bksheeba',
-        thumbnail: 'https://i.ytimg.com/vi/p6BYgXs0AAY/hqdefault.jpg',
+        thumbnail: 'assets/images/channel-logos/BK_sheeba_logo.png',
         logo: 'assets/images/channel-logos/BK_sheeba_logo.png',
-        featuredVideoId: 'p6BYgXs0AAY',
-        featuredVideoTitle: 'Learn To Bless Yourself With Your Own Words - BK Sheeba'
+        featuredVideoId: '',
+        featuredVideoTitle: 'Loading latest class...'
       },
       {
         id: 'bk-sheeja',
+        dataKey: 'sheejaVideo',
+        channelId: 'UCvQFuOM38iAZD7ltMujOq-g',
         name: 'BK Sheeja',
         nameMl: 'ബികെ ഷീജ',
         badge: 'MEDITATION',
@@ -448,12 +495,37 @@
         youtubeUrl: 'https://youtube.com/@BKSheeja',
         instagramUrl: 'https://instagram.com/bksheeja',
         facebookUrl: 'https://facebook.com/bksheeja',
-        thumbnail: 'https://i.ytimg.com/vi/tiKb43faieY/hqdefault.jpg',
+        thumbnail: 'assets/images/channel-logos/BK_Sheeja_real.png',
         logo: 'assets/images/channel-logos/BK_Sheeja_real.png',
-        featuredVideoId: 'tiKb43faieY',
-        featuredVideoTitle: 'Spiritual Class & Meditation - BK Sheeja'
+        featuredVideoId: '',
+        featuredVideoTitle: 'Loading latest meditation...'
       }
     ];
+
+    function applyLiveData(liveData) {
+      if (!liveData) return false;
+      let updated = false;
+      channels.forEach(ch => {
+        const video = liveData[ch.dataKey];
+        if (video && video.videoId) {
+          ch.featuredVideoId = video.videoId;
+          ch.featuredVideoTitle = video.title || ch.description;
+          ch.thumbnail = video.thumbnail || `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+          if (video.badge) ch.badge = video.badge;
+          if (video.badgeColor) ch.badgeColor = video.badgeColor;
+          updated = true;
+        }
+      });
+      return updated;
+    }
+
+    function openChannelOrVideo(ch) {
+      if (ch.featuredVideoId) {
+        playFeaturedVideo(ch.featuredVideoId, ch.featuredVideoTitle, ch.name);
+      } else if (ch.youtubeUrl) {
+        window.open(ch.youtubeUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
 
     // Helper to paint cards
     function renderCards(list) {
@@ -463,12 +535,18 @@
       list.forEach(ch => {
         const card = document.createElement('div');
         card.className = 'channel-hub-card';
+        const safeName = escapeChannelHtml(ch.name);
+        const safeNameMl = escapeChannelHtml(ch.nameMl);
+        const safeTitle = escapeChannelHtml(ch.featuredVideoTitle);
+        const safeBadge = escapeChannelHtml(ch.badge || 'LATEST');
+        const btnLabel = ch.featuredVideoId ? 'Watch Latest Broadcast' : 'Visit YouTube Channel';
+
         card.innerHTML = `
-          <div class="channel-thumb-box" onclick="bkConnectGod.playFeaturedVideo('${ch.featuredVideoId}', '${ch.featuredVideoTitle.replace(/'/g, "\\'")}', '${ch.name.replace(/'/g, "\\'")}')" style="cursor:pointer;" title="Click to watch ${ch.featuredVideoTitle}">
-            <img src="${ch.thumbnail}" alt="${ch.name}" class="channel-thumb-img" onerror="this.src='https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80'">
+          <div class="channel-thumb-box" style="cursor:pointer;" title="${safeTitle}">
+            <img src="${escapeChannelHtml(ch.thumbnail)}" alt="${safeName}" class="channel-thumb-img" onerror="this.src='${escapeChannelHtml(ch.logo)}'">
             <div class="channel-thumb-overlay"></div>
-            <div style="position:absolute;top:10px;right:10px;background:${ch.badgeColor || '#dc2626'};color:#ffffff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:0.5px;box-shadow:0 2px 6px rgba(0,0,0,0.3);z-index:2;">
-              ${ch.badge || 'LATEST'}
+            <div style="position:absolute;top:10px;right:10px;background:${escapeChannelHtml(ch.badgeColor || '#dc2626')};color:#ffffff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:0.5px;box-shadow:0 2px 6px rgba(0,0,0,0.3);z-index:2;">
+              ${safeBadge}
             </div>
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none;">
               <div style="width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,0.6);border:1.5px solid rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;color:#ffffff;">
@@ -476,87 +554,81 @@
               </div>
             </div>
             <div class="channel-avatar-ring">
-              <img src="${ch.logo}" alt="${ch.name}" class="channel-avatar-img" onerror="this.src='assets/images/logo.png'">
+              <img src="${escapeChannelHtml(ch.logo)}" alt="${safeName}" class="channel-avatar-img" onerror="this.src='assets/images/logo.png'">
             </div>
           </div>
           <div class="channel-card-body">
-            <div class="channel-card-title">${ch.name}</div>
-            <div class="channel-card-title-ml">${ch.nameMl}</div>
-            <div class="channel-card-desc" style="font-weight:600;color:#1e293b;margin-bottom:0.75rem;" title="${ch.featuredVideoTitle}">
-              ${ch.featuredVideoTitle}
+            <div class="channel-card-title">${safeName}</div>
+            <div class="channel-card-title-ml">${safeNameMl}</div>
+            <div class="channel-card-desc" style="font-weight:600;color:#1e293b;margin-bottom:0.75rem;" title="${safeTitle}">
+              ${safeTitle}
             </div>
             
             <div class="channel-social-actions">
               ${ch.youtubeUrl ? `
-                <a href="${ch.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="channel-social-btn yt" title="Visit YouTube Channel">
+                <a href="${escapeChannelHtml(ch.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="channel-social-btn yt" title="Visit YouTube Channel">
                   <i data-lucide="youtube" style="width:16px;height:16px;"></i>
                 </a>
               ` : ''}
               ${ch.instagramUrl ? `
-                <a href="${ch.instagramUrl}" target="_blank" rel="noopener noreferrer" class="channel-social-btn ig" title="Instagram Profile">
+                <a href="${escapeChannelHtml(ch.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="channel-social-btn ig" title="Instagram Profile">
                   <i data-lucide="instagram" style="width:16px;height:16px;"></i>
                 </a>
               ` : ''}
               ${ch.facebookUrl ? `
-                <a href="${ch.facebookUrl}" target="_blank" rel="noopener noreferrer" class="channel-social-btn fb" title="Facebook Page">
+                <a href="${escapeChannelHtml(ch.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="channel-social-btn fb" title="Facebook Page">
                   <i data-lucide="facebook" style="width:16px;height:16px;"></i>
                 </a>
               ` : ''}
             </div>
 
-            <button class="channel-btn-play" onclick="bkConnectGod.playFeaturedVideo('${ch.featuredVideoId}', '${ch.featuredVideoTitle.replace(/'/g, "\\'")}', '${ch.name.replace(/'/g, "\\'")}')">
+            <button type="button" class="channel-btn-play">
               <i data-lucide="play" style="width:14px;height:14px;fill:currentColor;"></i>
-              <span>Watch Latest Broadcast</span>
+              <span>${btnLabel}</span>
             </button>
           </div>
         `;
+
+        const thumbBox = card.querySelector('.channel-thumb-box');
+        const playBtn = card.querySelector('.channel-btn-play');
+        if (thumbBox) thumbBox.addEventListener('click', () => openChannelOrVideo(ch));
+        if (playBtn) playBtn.addEventListener('click', () => openChannelOrVideo(ch));
+
         channelsContainer.appendChild(card);
       });
 
       if (window.lucide) window.lucide.createIcons();
     }
 
-    // Immediate initial render with reliable defaults so there's zero UI delay
+    // Use fresh 1-hour local cache immediately if available; otherwise show clean loading state until RSS resolves
+    const cachedData = readLocalMediaHubCache();
+    if (cachedData) {
+      channelHubDataCache = cachedData;
+      applyLiveData(cachedData);
+      renderCards(channels);
+      return;
+    }
+
     renderCards(channels);
 
-    // 2. Fetch live updates dynamically from serverless media-hub
+    // 2. Fetch live YouTube RSS updates via /api/media-hub (1-hour edge cache)
     try {
       const liveData = await fetchLiveMediaHubData();
-      if (liveData) {
-        if (liveData.liveVideo && liveData.liveVideo.videoId) {
-          channels[0].featuredVideoId = liveData.liveVideo.videoId;
-          channels[0].featuredVideoTitle = liveData.liveVideo.title || channels[0].featuredVideoTitle;
-          channels[0].thumbnail = liveData.liveVideo.thumbnail || channels[0].thumbnail;
-          if (liveData.liveVideo.badge) channels[0].badge = liveData.liveVideo.badge;
-          if (liveData.liveVideo.badgeColor) channels[0].badgeColor = liveData.liveVideo.badgeColor;
-        }
-        if (liveData.podcastVideo && liveData.podcastVideo.videoId) {
-          channels[1].featuredVideoId = liveData.podcastVideo.videoId;
-          channels[1].featuredVideoTitle = liveData.podcastVideo.title || channels[1].featuredVideoTitle;
-          channels[1].thumbnail = liveData.podcastVideo.thumbnail || channels[1].thumbnail;
-          if (liveData.podcastVideo.badge) channels[1].badge = liveData.podcastVideo.badge;
-          if (liveData.podcastVideo.badgeColor) channels[1].badgeColor = liveData.podcastVideo.badgeColor;
-        }
-        if (liveData.sheebaVideo && liveData.sheebaVideo.videoId) {
-          channels[2].featuredVideoId = liveData.sheebaVideo.videoId;
-          channels[2].featuredVideoTitle = liveData.sheebaVideo.title || channels[2].featuredVideoTitle;
-          channels[2].thumbnail = liveData.sheebaVideo.thumbnail || channels[2].thumbnail;
-          if (liveData.sheebaVideo.badge) channels[2].badge = liveData.sheebaVideo.badge;
-          if (liveData.sheebaVideo.badgeColor) channels[2].badgeColor = liveData.sheebaVideo.badgeColor;
-        }
-        if (liveData.sheejaVideo && liveData.sheejaVideo.videoId) {
-          channels[3].featuredVideoId = liveData.sheejaVideo.videoId;
-          channels[3].featuredVideoTitle = liveData.sheejaVideo.title || channels[3].featuredVideoTitle;
-          channels[3].thumbnail = liveData.sheejaVideo.thumbnail || channels[3].thumbnail;
-          if (liveData.sheejaVideo.badge) channels[3].badge = liveData.sheejaVideo.badge;
-          if (liveData.sheejaVideo.badgeColor) channels[3].badgeColor = liveData.sheejaVideo.badgeColor;
-        }
-
-        // Re-render with dynamic live data
+      if (applyLiveData(liveData)) {
+        renderCards(channels);
+      } else {
+        // Fallback to clean channel descriptions if RSS endpoint is unreachable
+        channels.forEach(ch => {
+          if (!ch.featuredVideoId) ch.featuredVideoTitle = ch.description;
+        });
         renderCards(channels);
       }
     } catch (e) {
       console.warn('[render4ColumnChannelHub] dynamic update fallback:', e);
+      channels.forEach(ch => {
+        if (!ch.featuredVideoId) ch.featuredVideoTitle = ch.description;
+      });
+      renderCards(channels);
     }
   }
 

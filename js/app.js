@@ -1375,7 +1375,7 @@ class AppController {
     if (!container) return;
     const events = window.bkStore ? window.bkStore.getEvents('all') : [];
     // Sort logic: newly created/updated events (by updatedAt/createdAt or ID timestamp) take top precedence, followed by featured, then date
-    const sorted = [...events].sort((a, b) => {
+    const sortedAll = [...events].sort((a, b) => {
       const timeA = a.updatedAt || a.createdAt || '';
       const timeB = b.updatedAt || b.createdAt || '';
       if (timeB !== timeA) return timeB.localeCompare(timeA);
@@ -1390,12 +1390,16 @@ class AppController {
       const dateA = a.date || '';
       const dateB = b.date || '';
       return dateB.localeCompare(dateA);
-    }).slice(0, 4);
+    });
+
+    // Display a balanced 3 or 6 cards in the 3-column home grid (avoids single orphan card on row 2)
+    const balancedCount = sortedAll.length >= 6 ? 6 : (sortedAll.length >= 3 ? 3 : sortedAll.length);
+    const sorted = sortedAll.slice(0, balancedCount);
 
     if (sorted.length === 0) {
       container.innerHTML = `
         <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">
-          <p>No upcoming events at this moment.</p>
+          <p>No events available at this moment.</p>
         </div>
       `;
       return;

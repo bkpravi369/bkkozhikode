@@ -42,12 +42,13 @@
   --shadow-divine-aura: 0 0 45px rgba(240, 100, 24, 0.45);
   --shadow-gold-aura: 0 0 30px rgba(245, 158, 11, 0.4);
 
-  /* Premium Typography System (Outfit, Playfair Display, Plus Jakarta Sans, Anek Malayalam) */
-  --font-heading: 'Outfit', 'Playfair Display', 'Plus Jakarta Sans', sans-serif;
+  /* Premium Typography System (Plus Jakarta Sans & Noto Sans Malayalam) */
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Outfit', sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
-  --font-subheading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-malayalam: 'Anek Malayalam', 'Manjari', 'Noto Serif Malayalam', sans-serif;
-  --font-sans: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-subheading: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Outfit', sans-serif;
+  --font-primary: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-malayalam: 'Noto Sans Malayalam', 'Anek Malayalam', 'Manjari', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Transitions */
   --transition-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
@@ -7230,6 +7231,23 @@ body.device-preview-mobile,
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.75rem;
   align-items: stretch;
+}
+
+/* Balanced 3-Column Home Events Grid (no orphan card on row 2) */
+.home-events-grid-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .home-events-grid-3col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .home-events-grid-3col {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* =========================================================================
