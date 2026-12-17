@@ -144,7 +144,8 @@
     "Social Service",
     "Speeches",
     "Exhibitions",
-    "ShivJayanthi"
+    "ShivJayanthi",
+    "kolomkot"
   ],
   "wings": [
     "Administrator",
@@ -1172,10 +1173,7 @@
       "status": "published",
       "order": 1,
       "createdAt": "2026-11-10",
-      "updatedAt": "2026-12-16T16:08:36.727Z",
-      "youtubeVideoId": "",
-      "registrationUrl": "",
-      "externalUrl": ""
+      "updatedAt": "2026-12-16T16:08:36.727Z"
     },
     {
       "id": "evt_1794403540082_ei1c",
