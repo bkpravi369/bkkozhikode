@@ -1146,8 +1146,17 @@
       "category": "Social Service",
       "wing": "Religious",
       "isNavathi": true,
-      "coverImage": "assets/images/light_palace_center.jpg",
-      "photos": [],
+      "coverImage": "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526253/Website%20event%20images/u3e5iucmbpyzwkacvler.png",
+      "photos": [
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526253/Website%20event%20images/u3e5iucmbpyzwkacvler.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526254/Website%20event%20images/sqmgbszbhjj5kjgllmpv.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526255/Website%20event%20images/ie52y6l11nscy2ajsdwp.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526256/Website%20event%20images/u74nh3rnx8fyprid58cw.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526257/Website%20event%20images/hcwpcxys1sfb1iwtcdnf.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526257/Website%20event%20images/sionyl0xvnnhj2xnlbnr.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526258/Website%20event%20images/mwodxgkbpn6ao7ifruuy.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526259/Website%20event%20images/f81itvmwyxoncm9r1ote.png"
+      ],
       "videos": [
         {
           "title": "Video #1",
@@ -1156,8 +1165,17 @@
       ],
       "youtubeUrl": "https://youtube.com/shorts/tpb6PWDKqAk?si=47nV-f96riQa3cvd",
       "description": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപതി ക്ഷേത്രം, ബാലുശ്ശേരിയിൽ ഭക്തിനിർഭരമായ അന്തരീക്ഷത്തിൽ എത്തിച്ചേർന്നപ്പോൾ…\n\n🕉️ പരമാത്മ ജ്യോതിയുടെ ദിവ്യസന്ദേശവും ആത്മീയപ്രകാശവും ഏവരിലേക്കും പകർന്നുനൽകിക്കൊണ്ട് നടന്ന ഈ പുണ്യയാത്ര, സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും ആത്മീയ ഉണർവിന്റെയും മനോഹരമായ സന്ദേശമാണ് നൽകിയത്.\n\n🙏 ഈ ദിവ്യ നിമിഷങ്ങളുടെ മനോഹര ദൃശ്യങ്ങളിലേക്ക് ഏവർക്കും സ്വാഗതം",
-      "image": "assets/images/light_palace_center.jpg",
-      "additionalImages": [],
+      "image": "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526253/Website%20event%20images/u3e5iucmbpyzwkacvler.png",
+      "additionalImages": [
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526253/Website%20event%20images/u3e5iucmbpyzwkacvler.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526254/Website%20event%20images/sqmgbszbhjj5kjgllmpv.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526255/Website%20event%20images/ie52y6l11nscy2ajsdwp.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526256/Website%20event%20images/u74nh3rnx8fyprid58cw.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526257/Website%20event%20images/hcwpcxys1sfb1iwtcdnf.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526257/Website%20event%20images/sionyl0xvnnhj2xnlbnr.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526258/Website%20event%20images/mwodxgkbpn6ao7ifruuy.png",
+        "https://res.cloudinary.com/uo0dcjpe/image/upload/v1797526259/Website%20event%20images/f81itvmwyxoncm9r1ote.png"
+      ],
       "videoUrl": "https://youtube.com/shorts/tpb6PWDKqAk?si=47nV-f96riQa3cvd",
       "location": "സുഖധാമം, ബാലുശ്ശേരി",
       "shortDesc": "പ്രജാപിത ബ്രഹ്മകുമാരീസ് ഈശ്വരീയ വിശ്വ വിദ്യാലയം, കോഴിക്കോട് ജില്ലയുടെ ആഭിമുഖ്യത്തിൽ സംഘടിപ്പിച്ച “പരമാത്മ ജ്യോതി സന്ദേശയാത്ര” കുന്നത്തെരു ശ്രീ മഹാഗണപത...",
@@ -1168,7 +1186,7 @@
       "status": "published",
       "order": 1,
       "createdAt": "2026-11-13",
-      "updatedAt": "2026-12-17T16:49:35.305Z",
+      "updatedAt": "2026-12-17T16:51:29.330Z",
       "youtubeVideoId": "tpb6PWDKqAk",
       "registrationUrl": "",
       "externalUrl": ""
