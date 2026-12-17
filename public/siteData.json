@@ -146,8 +146,7 @@
     "Exhibitions",
     "ShivJayanthi",
     "kolomkot",
-    "മേലെ പഴനി",
-    "bhagawati"
+    "മേലെ പഴനി"
   ],
   "wings": [
     "Administrator",
@@ -1182,10 +1181,7 @@
       "status": "published",
       "order": 1,
       "createdAt": "2026-11-06",
-      "updatedAt": "2026-12-17T17:04:04.302Z",
-      "youtubeVideoId": "IOkedhoVNfg",
-      "registrationUrl": "",
-      "externalUrl": ""
+      "updatedAt": "2026-12-17T17:04:04.302Z"
     },
     {
       "id": "evt_1794312413471_f933",
