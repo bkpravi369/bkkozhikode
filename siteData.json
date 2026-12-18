@@ -144,8 +144,7 @@
     "Social Service",
     "Speeches",
     "Exhibitions",
-    "ShivJayanthi",
-    "melpa"
+    "ShivJayanthi"
   ],
   "wings": [
     "Administrator",
@@ -1176,10 +1175,7 @@
       "status": "published",
       "order": 1,
       "createdAt": "2026-11-06",
-      "updatedAt": "2026-12-17T17:09:30.154Z",
-      "youtubeVideoId": "bF5WXsTc59U",
-      "registrationUrl": "",
-      "externalUrl": ""
+      "updatedAt": "2026-12-17T17:09:30.154Z"
     },
     {
       "id": "evt_1793963157759_os14",
